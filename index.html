@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحدي الجمع والطرح</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #fff4f8;
+  text-align: center;
+  padding: 20px;
+  color: #51445c;
+}
+.container {
+  background: white;
+  max-width: 480px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 25px;
+  box-shadow: 0 4px 15px #e8dce8;
+}
+h1 { color: #d66b9b; }
+.question {
+  font-size: 32px;
+  margin: 25px;
+  font-weight: bold;
+}
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+button {
+  border: none;
+  border-radius: 15px;
+  padding: 15px;
+  font-size: 22px;
+  background: #dff3ee;
+  color: #426e65;
+  cursor: pointer;
+}
+button:hover { background: #c5e9df; }
+#message {
+  font-size: 20px;
+  margin: 20px;
+  font-weight: bold;
+}
+#next {
+  background: #e8dafa;
+  color: #684c83;
+  display: none;
+  margin: 15px auto;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🌸 تحدي الرياضيات 🌸</h1>
+  <h3>الصف الثالث الابتدائي</h3>
+  <p>أجيبي عن السؤال واكسبي النجوم ⭐</p>
+
+  <p>النقاط: <span id="score">0</span> ⭐</p>
+  <p>السؤال: <span id="number">1</span></p>
+
+  <div class="question" id="question"></div>
+  <div class="answers" id="answers"></div>
+
+  <div id="message"></div>
+  <button id="next" onclick="newQuestion()">السؤال التالي ←</button>
+</div>
+
+<script>
+let score = 0;
+let count = 1;
+let correctAnswer = 0;
+
+function newQuestion() {
+  document.getElementById("message").textContent = "";
+  document.getElementById("next").style.display = "none";
+
+  let a = Math.floor(Math.random() * 90) + 10;
+  let b = Math.floor(Math.random() * 90) + 10;
+  let add = Math.random() > 0.5;
+
+  if (add) {
+    correctAnswer = a + b;
+    document.getElementById("question").textContent =
+      a + " + " + b + " = ؟";
+  } else {
+    if (b > a) [a, b] = [b, a];
+    correctAnswer = a - b;
+    document.getElementById("question").textContent =
+      a + " - " + b + " = ؟";
+  }
+
+  let choices = [correctAnswer];
+  while (choices.length < 4) {
+    let option = correctAnswer +
+      Math.floor(Math.random() * 21) - 10;
+    if (option >= 0 && !choices.includes(option)) {
+      choices.push(option);
+    }
+  }
+
+  choices.sort(() => Math.random() - 0.5);
+
+  let area = document.getElementById("answers");
+  area.innerHTML = "";
+
+  choices.forEach(value => {
+    let btn = document.createElement("button");
+    btn.textContent = value;
+    btn.onclick = () => checkAnswer(value);
+    area.appendChild(btn);
+  });
+}
+
+function checkAnswer(value) {
+  let buttons = document.querySelectorAll("#answers button");
+  buttons.forEach(btn => btn.disabled = true);
+
+  if (value === correctAnswer) {
+    score += 1;
+    document.getElementById("score").textContent = score;
+    document.getElementById("message").textContent =
+      "أحسنتِ! إجابة صحيحة 🌟";
+  } else {
+    document.getElementById("message").textContent =
+      "حاولي مرة أخرى في السؤال القادم 💗";
+  }
+
+  count++;
+  document.getElementById("number").textContent = count;
+  document.getElementById("next").style.display = "block";
+}
+
+newQuestion();
+</script>
+
+</body>
+</html>
