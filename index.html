@@ -3,142 +3,296 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تحدي الجمع والطرح</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أكاديمية الرياضيات</title>
 <style>
+* { box-sizing: border-box; }
 body {
+  margin: 0;
+  padding: 18px;
   font-family: Arial, sans-serif;
-  background: #fff4f8;
+  background: linear-gradient(135deg,#fff0a8,#ffd5e5,#c9f3ef);
+  color: #51436c;
   text-align: center;
-  padding: 20px;
-  color: #51445c;
 }
 .container {
+  max-width: 650px;
+  margin: 15px auto;
   background: white;
-  max-width: 480px;
-  margin: 30px auto;
-  padding: 25px;
-  border-radius: 25px;
-  box-shadow: 0 4px 15px #e8dce8;
+  padding: 24px;
+  border-radius: 28px;
+  box-shadow: 0 8px 25px #9b83a455;
 }
-h1 { color: #d66b9b; }
-.question {
-  font-size: 32px;
-  margin: 25px;
-  font-weight: bold;
-}
-.answers {
+h1 { color: #e64e91; font-size: 30px; }
+.mascot { font-size: 65px; }
+p { line-height: 1.8; }
+h2 { color: #7651ad; }
+.grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
 button {
-  border: none;
-  border-radius: 15px;
+  border: 0;
+  border-radius: 16px;
   padding: 15px;
-  font-size: 22px;
-  background: #dff3ee;
-  color: #426e65;
-  cursor: pointer;
-}
-button:hover { background: #c5e9df; }
-#message {
-  font-size: 20px;
-  margin: 20px;
+  font-size: 18px;
   font-weight: bold;
+  cursor: pointer;
+  background: #d9f4ed;
+  color: #376d61;
 }
-#next {
-  background: #e8dafa;
-  color: #684c83;
-  display: none;
-  margin: 15px auto;
+button:disabled { opacity: .6; }
+.skill { min-height: 100px; }
+.skill:nth-child(2) { background:#ffe0ed; }
+.skill:nth-child(3) { background:#fff0b8; }
+.skill:nth-child(4) { background:#e7ddff; }
+.skill:nth-child(5) { background:#dceaff; }
+.skill:nth-child(6) { background:#ffe5cc; }
+.level { background:#e9ddff; }
+.primary { background:#ed68a0; color:white; }
+.question {
+  font-size: 34px;
+  font-weight: bold;
+  margin: 25px 0;
+  color: #7049a1;
+}
+#message {
+  min-height: 35px;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 15px;
+}
+.info {
+  display:flex;
+  justify-content:space-around;
+  flex-wrap:wrap;
+  gap:10px;
+  background:#fff2c9;
+  padding:12px;
+  border-radius:15px;
+}
+.hidden { display:none; }
+#certificate {
+  border: 4px dashed #ed8bb5;
+  padding: 25px;
+  border-radius: 20px;
+  background: #fff8fc;
+}
+@media(max-width:420px) {
+  .container { padding:16px; }
+  .question { font-size:28px; }
+  button { font-size:16px; }
 }
 </style>
 </head>
 <body>
 
 <div class="container">
-  <h1>🌸 تحدي الرياضيات 🌸</h1>
-  <h3>الصف الثالث الابتدائي</h3>
-  <p>أجيبي عن السؤال واكسبي النجوم ⭐</p>
+  <div class="mascot">🦊🌈</div>
+  <h1>أكاديمية الرياضيات</h1>
+  <h3>رحلة ممتعة مع الأرقام</h3>
+  <p>مرحباً بكِ يا بطلة الرياضيات! ⭐</p>
 
-  <p>النقاط: <span id="score">0</span> ⭐</p>
-  <p>السؤال: <span id="number">1</span></p>
+  <section id="home">
+    <h2>اختاري مهارتك</h2>
+    <div class="grid">
+      <button class="skill" onclick="start('numbers')">🔢<br>الأعداد والقيمة المنزلية</button>
+      <button class="skill" onclick="start('add')">➕<br>الجمع</button>
+      <button class="skill" onclick="start('sub')">➖<br>الطرح</button>
+      <button class="skill" onclick="start('mul')">✖️<br>الضرب والمجموعات</button>
+      <button class="skill" onclick="start('compare')">⚖️<br>المقارنة والترتيب</button>
+      <button class="skill" onclick="start('word')">🧩<br>المسائل اللفظية</button>
+      <button class="skill primary" style="grid-column:span 2" onclick="start('all')">🏆 تحدي جميع المهارات</button>
+    </div>
+  </section>
 
-  <div class="question" id="question"></div>
-  <div class="answers" id="answers"></div>
+  <section id="levels" class="hidden">
+    <h2>اختاري مستوى التحدي</h2>
+    <div class="grid">
+      <button class="level" onclick="begin(1)">🌱 سهل</button>
+      <button class="level" onclick="begin(2)">🌼 متوسط</button>
+      <button class="level" onclick="begin(3)">🚀 متقدم</button>
+    </div>
+    <p>كل مستوى يحتوي على 10 أسئلة.</p>
+    <button onclick="showHome()">العودة</button>
+  </section>
 
-  <div id="message"></div>
-  <button id="next" onclick="newQuestion()">السؤال التالي ←</button>
+  <section id="game" class="hidden">
+    <div class="info">
+      <span>⭐ النقاط: <b id="score">0</b></span>
+      <span>❓ السؤال: <b id="number">1</b>/10</span>
+    </div>
+    <h2 id="skillTitle"></h2>
+    <div class="mascot">🦊</div>
+    <div class="question" id="question"></div>
+    <div class="grid" id="answers"></div>
+    <div id="message"></div>
+    <button id="next" class="primary hidden" onclick="nextQuestion()">السؤال التالي ←</button>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="mascot">🏆🎉</div>
+    <h2>أحسنتِ يا بطلة!</h2>
+    <p>انتهى التحدي بنجاح.</p>
+    <h2 id="finalScore"></h2>
+    <div id="certificate">
+      <div style="font-size:45px">🏅</div>
+      <h2>شهادة إنجاز</h2>
+      <p>نبارك للطالبة تفوقها في تحدي الرياضيات.</p>
+      <h2 id="finalStars"></h2>
+      <p>استمري في التعلم والإبداع 🌷</p>
+    </div>
+    <button class="primary" onclick="showHome()">العودة للرئيسية</button>
+    <button onclick="window.print()">طباعة الشهادة</button>
+  </section>
 </div>
 
 <script>
+let selected = 'all';
+let level = 1;
 let score = 0;
-let count = 1;
-let correctAnswer = 0;
+let round = 0;
+let answer = 0;
+let questions = [];
 
-function newQuestion() {
-  document.getElementById("message").textContent = "";
-  document.getElementById("next").style.display = "none";
+const names = {
+ numbers:'الأعداد والقيمة المنزلية',
+ add:'الجمع',
+ sub:'الطرح',
+ mul:'الضرب والمجموعات',
+ compare:'المقارنة والترتيب',
+ word:'المسائل اللفظية',
+ all:'جميع المهارات'
+};
 
-  let a = Math.floor(Math.random() * 90) + 10;
-  let b = Math.floor(Math.random() * 90) + 10;
-  let add = Math.random() > 0.5;
-
-  if (add) {
-    correctAnswer = a + b;
-    document.getElementById("question").textContent =
-      a + " + " + b + " = ؟";
-  } else {
-    if (b > a) [a, b] = [b, a];
-    correctAnswer = a - b;
-    document.getElementById("question").textContent =
-      a + " - " + b + " = ؟";
-  }
-
-  let choices = [correctAnswer];
-  while (choices.length < 4) {
-    let option = correctAnswer +
-      Math.floor(Math.random() * 21) - 10;
-    if (option >= 0 && !choices.includes(option)) {
-      choices.push(option);
-    }
-  }
-
-  choices.sort(() => Math.random() - 0.5);
-
-  let area = document.getElementById("answers");
-  area.innerHTML = "";
-
-  choices.forEach(value => {
-    let btn = document.createElement("button");
-    btn.textContent = value;
-    btn.onclick = () => checkAnswer(value);
-    area.appendChild(btn);
-  });
+function show(id) {
+ ['home','levels','game','result'].forEach(x =>
+ document.getElementById(x).classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
 }
 
-function checkAnswer(value) {
-  let buttons = document.querySelectorAll("#answers button");
-  buttons.forEach(btn => btn.disabled = true);
+function showHome() { show('home'); }
 
-  if (value === correctAnswer) {
-    score += 1;
-    document.getElementById("score").textContent = score;
-    document.getElementById("message").textContent =
-      "أحسنتِ! إجابة صحيحة 🌟";
-  } else {
-    document.getElementById("message").textContent =
-      "حاولي مرة أخرى في السؤال القادم 💗";
-  }
-
-  count++;
-  document.getElementById("number").textContent = count;
-  document.getElementById("next").style.display = "block";
+function start(skill) {
+ selected = skill;
+ show('levels');
 }
 
-newQuestion();
+function begin(l) {
+ level = l;
+ score = 0;
+ round = 0;
+ questions = [];
+ for(let i=0;i<10;i++) {
+   let skill = selected === 'all'
+     ? ['numbers','add','sub','mul','compare','word'][i%6]
+     : selected;
+   questions.push(makeQuestion(skill));
+ }
+ document.getElementById('score').textContent = score;
+ show('game');
+ loadQuestion();
+}
+
+function rand(min,max) {
+ return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function makeQuestion(skill) {
+ let max = level===1 ? 20 : level===2 ? 99 : 999;
+ let a = rand(level===1?2:10,max);
+ let b = rand(level===1?2:10,max);
+ let q = '', ans = 0;
+
+ if(skill==='numbers') {
+   a = rand(level===1?10:100,level===3?999:999);
+   q = 'ما قيمة الرقم في منزلة الآحاد في العدد '+a+'؟';
+   ans = a%10;
+ }
+ else if(skill==='add') {
+   q = a+' + '+b+' = ؟';
+   ans = a+b;
+ }
+ else if(skill==='sub') {
+   if(b>a) [a,b]=[b,a];
+   q = a+' - '+b+' = ؟';
+   ans = a-b;
+ }
+ else if(skill==='mul') {
+   a=rand(2,level===1?5:10);
+   b=rand(2,level===1?5:10);
+   q = 'لديكِ '+a+' مجموعات، في كل مجموعة '+b+' عناصر. كم عنصرًا؟';
+   ans = a*b;
+ }
+ else if(skill==='compare') {
+   q = 'أكملي: '+a+'  ؟  '+b;
+   ans = a>b ? '>' : a<b ? '<' : '=';
+ }
+ else {
+   a=rand(2,12);
+   b=rand(2,12);
+   q = 'لدى سارة '+a+' أقلام، واشترت '+b+' أقلام أخرى. كم قلمًا لديها؟';
+   ans = a+b;
+ }
+ return {q,ans,skill};
+}
+
+function loadQuestion() {
+ let item = questions[round];
+ answer = item.ans;
+ document.getElementById('number').textContent=round+1;
+ document.getElementById('skillTitle').textContent=names[item.skill];
+ document.getElementById('question').textContent=item.q;
+ document.getElementById('message').textContent='';
+ document.getElementById('next').classList.add('hidden');
+
+ let options = [answer];
+ while(options.length<4) {
+   let v;
+   if(typeof answer==='string') {
+     v=['>','<','='][rand(0,2)];
+   } else {
+     v=Math.max(0,answer+rand(-10,10));
+   }
+   if(!options.includes(v)) options.push(v);
+ }
+ options.sort(()=>Math.random()-.5);
+
+ let area=document.getElementById('answers');
+ area.innerHTML='';
+ options.forEach(v=>{
+   let btn=document.createElement('button');
+   btn.textContent=v;
+   btn.onclick=()=>check(v,btn);
+   area.appendChild(btn);
+ });
+}
+
+function check(value,btn) {
+ let buttons=document.querySelectorAll('#answers button');
+ buttons.forEach(b=>b.disabled=true);
+ if(value===answer) {
+   score+=10;
+   document.getElementById('message').textContent='رائعة! إجابة صحيحة ⭐🎉';
+ } else {
+   document.getElementById('message').textContent='محاولة جميلة! الإجابة الصحيحة: '+answer;
+ }
+ document.getElementById('score').textContent=score;
+ document.getElementById('next').classList.remove('hidden');
+}
+
+function nextQuestion() {
+ round++;
+ if(round<10) loadQuestion();
+ else finish();
+}
+
+function finish() {
+ show('result');
+ document.getElementById('finalScore').textContent='نتيجتك: '+score+' من 100';
+ document.getElementById('finalStars').textContent='⭐'.repeat(score/10);
+}
 </script>
-
 </body>
 </html>
