@@ -1,360 +1,70 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أكاديمية الرياضيات</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متقن | مغامرة الأعداد</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;text-align:center;color:#34405c;
-background:linear-gradient(135deg,#b9edff,#f9dafa,#fff0bd);min-height:100vh}
-header{padding:20px 10px;background:linear-gradient(120deg,#087f70,#16b99c);
-color:white;border-radius:0 0 30px 30px;box-shadow:0 5px 15px #0002}
-header h1{margin:5px;font-size:29px}
-header p{margin:6px}
-.mascot{font-size:75px;filter:drop-shadow(2px 4px 3px #777)}
-.container{max-width:900px;margin:20px auto;padding:12px}
-.card{background:#fff;border-radius:25px;padding:22px;margin:15px auto;
-box-shadow:0 7px 22px #39465b20}
-h2{color:#087f70}
-button{border:0;border-radius:15px;padding:13px 18px;margin:6px;
-font-size:17px;font-weight:bold;cursor:pointer;background:#16ad91;color:white}
-button:active{transform:scale(.96)}
-button:disabled{opacity:.5}
-.green{background:#26ae78}.blue{background:#548bd4}
-.orange{background:#f5a33e}.pink{background:#e875a6}
-.purple{background:#9272d5}
-input{padding:13px;border:2px solid #b9e5dc;border-radius:12px;
-font-size:18px;text-align:center;width:90%;max-width:350px}
-.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.skill{background:linear-gradient(135deg,#e4f9f2,#eaf1ff);color:#34516a;
-border:2px solid #d5e8ef;min-height:100px}
-.skill span{display:block;font-size:34px;margin-bottom:7px}
-.levels{display:flex;justify-content:center;flex-wrap:wrap}
-.question{font-size:25px;font-weight:bold;margin:22px 0;line-height:1.7}
-.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px;max-width:600px;margin:15px auto}
-.options button{background:#edf4ff;color:#34405c;border:2px solid #cbdcf7;
-min-height:65px;font-size:21px}
-.options button.correct{background:#c9f4dc;border-color:#39b879}
-.options button.wrong{background:#ffe0e4;border-color:#e87986}
-.feedback{font-size:21px;font-weight:bold;min-height:38px;margin:12px}
-.hint{display:none;background:#fff5cf;padding:15px;border-radius:15px;margin:12px}
-.topline{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.progress{height:13px;background:#e8edf3;border-radius:20px;overflow:hidden}
-.progress div{height:100%;background:#16ad91;width:0%;transition:.3s}
-.model{font-size:29px;line-height:1.8;padding:12px;background:#f3f8ff;
-border-radius:16px;margin:12px auto;max-width:550px}
-.hidden{display:none!important}
-.small{font-size:14px;color:#68758c}
-footer{padding:20px;color:#64748b}
-.stars{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
-.star{position:absolute;top:-40px;font-size:30px;animation:fall 1.8s ease-out forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
-.certificate{border:9px double #e6b83f;background:linear-gradient(135deg,#fffdf0,#fff0fa,#e9f8ff)}
-.certificate h2{color:#c28a12;font-size:30px}
-.ribbon{font-size:35px}
-@media(max-width:480px){.question{font-size:21px}.options button{font-size:18px}
-button{font-size:15px}.card{padding:15px}}
-@media print{body{background:white}.no-print,header,footer{display:none!important}
-#certificate{display:block!important;box-shadow:none}.container{max-width:100%}}
-</style>
-</head>
-<body>
-<header>
-<div style="font-size:42px">🦅</div>
-<h1>أكاديمية الرياضيات</h1>
-<p>تعلم .. العب .. وتفوق</p>
-</header>
-
-<div class="container">
-
-<section id="home" class="card">
-<div class="mascot">🦅</div>
-<h2>مرحبًا بكم في أكاديمية الرياضيات!</h2>
-<p>رحلة ممتعة في عالم الأعداد والعمليات الحسابية</p>
-<input id="studentName" placeholder="اسم الطالب أو الطالبة (اختياري)">
-<h3>اختر المهارة</h3>
-<div class="home-grid">
-<button class="skill" onclick="chooseSkill('numbers')"><span>🔢</span>الأعداد والقيمة المنزلية</button>
-<button class="skill" onclick="chooseSkill('add')"><span>➕</span>الجمع</button>
-<button class="skill" onclick="chooseSkill('sub')"><span>➖</span>الطرح</button>
-<button class="skill" onclick="chooseSkill('mul')"><span>🍎</span>الضرب والمجموعات</button>
-<button class="skill" onclick="chooseSkill('compare')"><span>⚖️</span>المقارنة والترتيب</button>
-<button class="skill" onclick="chooseSkill('word')"><span>📚</span>المسائل اللفظية</button>
-<button class="skill" onclick="chooseSkill('all')"><span>🏆</span>تحدي جميع المهارات</button>
-</div>
-<button class="purple" onclick="showCertificate()">🏅 شهادة الإنجاز</button>
-</section>
-
-<section id="levels" class="card hidden">
-<div class="mascot">🦅</div>
-<h2 id="skillTitle"></h2>
-<p>اختر مستوى التحدي</p>
-<div class="levels">
-<button class="green" onclick="startGame('easy')">🌱 سهل</button>
-<button class="orange" onclick="startGame('medium')">🌼 متوسط</button>
-<button class="pink" onclick="startGame('hard')">🚀 متقدم</button>
-</div>
-<button class="blue" onclick="goHome()">الرئيسية</button>
-</section>
-
-<section id="game" class="card hidden">
-<div class="topline">
-<span id="questionNumber"></span>
-<span id="score"></span>
-</div>
-<div class="progress"><div id="progressBar"></div></div>
-<div id="questionText" class="question"></div>
-<div id="model" class="model hidden"></div>
-<div id="options" class="options"></div>
-<div id="feedback" class="feedback"></div>
-<div id="hint" class="hint"></div>
-<div class="no-print">
-<button class="orange" id="hintButton" onclick="showHint()">💡 تلميح</button>
-<button id="nextButton" onclick="nextQuestion()" disabled>السؤال التالي ←</button>
-<div>
-<button class="blue" onclick="goSkills()">↩ المهارات</button>
-<button class="pink" onclick="goHome()">⌂ الرئيسية والخروج</button>
-</div>
-</div>
-</section>
-
-<section id="results" class="card hidden">
-<div class="mascot">🏆🦅</div>
-<h2>انتهى التحدي!</h2>
-<p id="resultName"></p>
-<h2 id="finalScore"></h2>
-<p id="resultMessage"></p>
-<button class="purple" onclick="showCertificate()">🎓 شهادة الإنجاز</button>
-<button class="blue" onclick="goSkills()">مهارة أخرى</button>
-<button class="pink" onclick="goHome()">الرئيسية</button>
-</section>
-
-<section id="certificate" class="card certificate hidden">
-<div class="ribbon">🎉🏆🌟🏆🎉</div>
-<h2>شهادة إنجاز وتفوق</h2>
-<div class="mascot">🦅</div>
-<h3>أكاديمية الرياضيات</h3>
-<p>تُمنح هذه الشهادة بكل فخر واعتزاز إلى</p>
-<h2 id="certificateName">الطالب / الطالبة</h2>
-<p>تقديرًا للاجتهاد والتميز في تعلم مهارات الرياضيات</p>
-<h2 id="certificateScore"></h2>
-<div class="ribbon">🌟🎊✨🎊🌟</div>
-<p>مع تمنياتنا بمزيد من النجاح والتفوق</p>
-<h3>المعلمة: سامية العمري</h3>
-<div class="no-print">
-<button class="orange" onclick="window.print()">🖨️ طباعة الشهادة</button>
-<button class="blue" onclick="goHome()">الرئيسية</button>
-</div>
-</section>
-</div>
-<div id="stars" class="stars"></div>
-<footer>أكاديمية الرياضيات | معًا نحو الإبداع والتميز 🌟</footer>
-
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+:root{--navy:#17265b;--blue:#315bd8;--cyan:#20c6c8;--purple:#7651c9;--gold:#ffca58;--ink:#26345f;--glass:rgba(255,255,255,.92)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:'Tajawal',Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 15%,#4b7cf5 0,transparent 25%),radial-gradient(circle at 88% 25%,#8b5de0 0,transparent 27%),linear-gradient(135deg,#101c4d,#243c91 52%,#087d91);overflow-x:hidden}
+body:before,body:after{content:'✦  ١٢٣  ✧  ٤٥٦  ✦';position:fixed;color:#fff;opacity:.13;font-size:clamp(25px,5vw,65px);pointer-events:none;z-index:0;animation:float 12s ease-in-out infinite}body:before{top:13%;left:-15px;transform:rotate(-15deg)}body:after{bottom:8%;right:-20px;animation-delay:-5s}@keyframes float{50%{translate:0 -22px;rotate:8deg}}
+button,input{font:inherit}button{border:0;border-radius:17px;padding:13px 20px;font-weight:800;font-size:17px;cursor:pointer;transition:.2s;box-shadow:0 7px 0 #14245a26,0 10px 22px #101b4b20}button:hover{transform:translateY(-3px)}button:active{transform:translateY(2px);box-shadow:0 3px 0 #14245a26}button:disabled{opacity:.5;cursor:not-allowed;transform:none}.primary{background:linear-gradient(110deg,#ffca58,#ff9b48);color:#422c5e}.secondary{background:linear-gradient(110deg,#23d0c7,#35a6dc);color:#073c5b}.purple{background:linear-gradient(110deg,#9274ed,#624bd0);color:#fff}.soft{background:#eaf1ff;color:#30427b;box-shadow:none}.danger{background:#ff7791;color:#fff}.green{background:#28b985;color:white}.shell{position:relative;z-index:1;max-width:1050px;margin:auto;padding:22px 16px 40px}.hero{position:relative;overflow:hidden;border:1px solid #ffffff55;border-radius:34px;padding:26px clamp(17px,4vw,42px);background:linear-gradient(120deg,#ffffffed,#eef8ffff 55%,#e8e7ffff);box-shadow:0 25px 70px #07143f55;min-height:230px}.hero:after{content:'١ ٢ ٣';position:absolute;left:2%;bottom:-28px;font-size:clamp(70px,15vw,150px);font-weight:900;color:#6d72d51a;transform:rotate(-9deg)}.hero-top{display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{color:#1e3379;font-size:clamp(30px,5vw,55px);font-weight:900;line-height:1.15}.brand span{color:#f19d30}.tagline{color:#56658f;font-size:19px;font-weight:700;margin:12px 0}.falcon{font-size:clamp(65px,12vw,112px);filter:drop-shadow(0 10px 8px #24366a30);animation:float 5s ease-in-out infinite}.school-info{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.school-info span{background:#e8edff;border:1px solid #d9e1ff;border-radius:30px;padding:7px 13px;font-size:14px;font-weight:700;color:#384779}.panel{background:var(--glass);border:1px solid #ffffffb5;border-radius:28px;padding:clamp(18px,3vw,30px);margin-top:20px;box-shadow:0 18px 45px #07143f35}.hidden{display:none!important}.section-title{color:#263b86;font-size:clamp(23px,4vw,32px);font-weight:900;margin:0 0 8px}.intro{text-align:center}.intro p{font-size:18px;color:#5d688d}.name-input{width:min(100%,390px);padding:14px 16px;border:2px solid #d6def9;border-radius:15px;text-align:center;font-size:18px;margin:12px auto 20px;display:block;outline:none}.name-input:focus{border-color:#6b78df}.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;margin:20px 0}.skill{min-height:116px;background:linear-gradient(145deg,#f2f5ff,#e8fbff);border:1px solid #dbe4ff;color:#33447e;box-shadow:0 7px 0 #ccd7f2;font-size:17px}.skill b{display:block;font-size:35px;margin-bottom:6px}.level-row,.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;color:#42518a;margin-bottom:12px}.progress{height:12px;background:#e6eafa;border-radius:20px;overflow:hidden}.progress div{height:100%;width:0;background:linear-gradient(90deg,#25c6bd,#7654d5);transition:.3s}.question{font-size:clamp(22px,4vw,30px);font-weight:900;line-height:1.65;text-align:center;color:#243875;margin:22px auto;max-width:850px}.model{background:linear-gradient(135deg,#effaff,#f5f0ff);border:1px dashed #b7c8f0;border-radius:20px;padding:17px;margin:15px auto;max-width:680px;font-size:clamp(20px,4vw,28px);line-height:1.9;color:#394b88}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:680px;margin:18px auto}.options button{background:#f0f4ff;color:#344578;border:2px solid #d6def7;box-shadow:0 5px 0 #d5def4;font-size:clamp(19px,3vw,24px);min-height:66px}.options button.correct{background:#d8f8e9;border-color:#38bd83;color:#126c4b}.options button.wrong{background:#ffe4e9;border-color:#ed849a;color:#a3324a}.feedback{text-align:center;font-size:21px;font-weight:900;min-height:34px;margin:10px}.hint{display:none;background:#fff5d7;border:1px solid #f3d98c;border-radius:16px;padding:14px;margin:12px auto;max-width:680px;color:#765414;font-weight:700}.small{font-size:14px;color:#7180a6}.certificate{border:9px double #e7b842;background:radial-gradient(circle at top left,#fff2c6,#fff 45%,#e9f6ff);text-align:center;padding:28px}.certificate h2{color:#b77a0c;font-size:clamp(27px,5vw,40px)}.ribbons{font-size:35px}.cert-name{font-size:32px;color:#5d48bd;font-weight:900}.stars{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}.star{position:absolute;top:-45px;font-size:30px;animation:fall 2s ease-out forwards}@keyframes fall{to{transform:translateY(110vh) rotate(380deg);opacity:0}}footer{text-align:center;color:#ffffffb8;padding:22px 10px;font-weight:600}.muted{color:#657399}.backline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}@media(max-width:540px){.hero-top{align-items:flex-start}.falcon{font-size:65px}.options{grid-template-columns:1fr}.school-info span{font-size:12px}.panel{border-radius:22px}.skill{min-height:100px}}
+@media print{body{background:white}.hero,footer,.no-print{display:none!important}.shell{max-width:100%;padding:0}.panel{box-shadow:none;margin:0}.certificate{display:block!important}}
+</style></head>
+<body><main class="shell">
+<header class="hero"><div class="hero-top"><div><div class="brand">متقن <span>| مغامرة الأعداد</span></div><p class="tagline">فكّر، اكتشف، وتفوّق… مغامرتك الرياضية تبدأ هنا!</p></div><div class="falcon" aria-label="صقر سعودي">🦅</div></div><div class="school-info"><span>🏫 الطفولة المبكرة لتحفيظ القرآن الخامسة عشر</span><span>👩‍🏫 المعلمة: سامية العمري</span><span>🌷 المديرة: مريم الزهراني</span></div></header>
+<section id="home" class="panel intro"><h2 class="section-title">أهلًا بك في مغامرة الأعداد!</h2><p>اختر اسمك ومهارتك، واستعد لتحديات ممتعة ومتنوعة.</p><input id="studentName" class="name-input" placeholder="اسم الطالب أو الطالبة (اختياري)" maxlength="35"><h3>اختر مغامرتك</h3><div class="skills">
+<button class="skill" onclick="chooseSkill('numbers')"><b>🔢</b>الأعداد والقيمة المنزلية</button><button class="skill" onclick="chooseSkill('add')"><b>➕</b>الجمع</button><button class="skill" onclick="chooseSkill('sub')"><b>➖</b>الطرح</button><button class="skill" onclick="chooseSkill('mul')"><b>🧩</b>الضرب والمجموعات</button><button class="skill" onclick="chooseSkill('compare')"><b>⚖️</b>المقارنة والترتيب</button><button class="skill" onclick="chooseSkill('word')"><b>📚</b>المسائل اللفظية</button><button class="skill" onclick="chooseSkill('patterns')"><b>🔎</b>الأنماط العددية</button><button class="skill" onclick="chooseSkill('all')"><b>🏆</b>تحدي جميع المهارات</button></div><button class="purple" onclick="showCertificate()">🎓 عرض شهادة الإنجاز</button></section>
+<section id="levels" class="panel hidden"><h2 class="section-title" id="skillTitle"></h2><p class="muted">اختر مستوى التحدي</p><div class="level-row"><button class="green" onclick="startGame('easy')">🌱 سهل</button><button class="primary" onclick="startGame('medium')">🌼 متوسط</button><button class="purple" onclick="startGame('hard')">🚀 متقدم</button></div><div class="actions"><button class="soft" onclick="goHome()">⌂ الصفحة الرئيسية</button></div></section>
+<section id="game" class="panel hidden"><div class="topline"><span id="questionNumber"></span><span id="score"></span><span id="skillLabel"></span></div><div class="progress"><div id="progressBar"></div></div><div id="questionText" class="question"></div><div id="model" class="model hidden"></div><div id="options" class="options"></div><div id="feedback" class="feedback"></div><div id="hint" class="hint"></div><div class="actions no-print"><button class="primary" id="hintButton" onclick="showHint()">💡 تلميح</button><button class="secondary" id="prevButton" onclick="previousQuestion()" disabled>السؤال السابق</button><button class="purple" id="nextButton" onclick="nextQuestion()" disabled>السؤال التالي ←</button></div><div class="actions no-print"><button class="soft" onclick="goSkills()">تغيير المهارة</button><button class="danger" onclick="exitGame()">خروج من المغامرة</button></div></section>
+<section id="results" class="panel intro hidden"><div class="falcon">🏆🦅</div><h2 class="section-title">اكتملت المغامرة!</h2><p id="resultName"></p><h2 id="finalScore"></h2><p id="resultMessage"></p><div class="actions"><button class="primary" onclick="showCertificate()">🎓 شهادة الإنجاز</button><button class="secondary" onclick="goSkills()">مغامرة أخرى</button><button class="soft" onclick="goHome()">الرئيسية</button></div></section>
+<section id="certificate" class="panel certificate hidden"><div class="ribbons">🎉 🏆 🌟 🏆 🎉</div><h2>شهادة إنجاز وتفوّق</h2><div class="falcon">🦅</div><h3>متقن | مغامرة الأعداد</h3><p>تُمنح هذه الشهادة بكل فخر واعتزاز إلى</p><div id="certificateName" class="cert-name">الطالب / الطالبة</div><p>تقديرًا للاجتهاد والتميز في تعلم مهارات الرياضيات</p><h2 id="certificateScore"></h2><div class="ribbons">🌟 🎊 ✨ 🎊 🌟</div><p>مع تمنياتنا بمزيد من النجاح والتفوق</p><h3>المعلمة: سامية العمري</h3><p>مديرة المدرسة: مريم الزهراني</p><p class="small">الطفولة المبكرة لتحفيظ القرآن الخامسة عشر</p><div class="actions no-print"><button class="primary" onclick="window.print()">🖨️ طباعة الشهادة</button><button class="soft" onclick="goHome()">الرئيسية</button></div></section>
+</main><div id="stars" class="stars"></div><footer>متقن | مغامرة الأعداد — نتعلم بالمتعة ونحقق التميز ✨</footer>
 <script>
-const digits="٠١٢٣٤٥٦٧٨٩";
-function ar(v){return String(v).replace(/\d/g,d=>digits[Number(d)]);}
-const names={numbers:"الأعداد والقيمة المنزلية",add:"الجمع",sub:"الطرح",
-mul:"الضرب والمجموعات",compare:"المقارنة والترتيب",word:"المسائل اللفظية",
-all:"تحدي جميع المهارات"};
-let skill="all",level="easy",questions=[],index=0,score=0,answered=false,current=null;
-
-function page(id){
-["home","levels","game","results","certificate"].forEach(x=>
-document.getElementById(x).classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
-window.scrollTo(0,0);
-}
-function student(){return document.getElementById("studentName").value.trim()||"الطالب / الطالبة";}
-function goHome(){page("home")}
-function goSkills(){page("home")}
-function chooseSkill(s){skill=s;document.getElementById("skillTitle").textContent=names[s];page("levels")}
-function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
-function pick(a){return a[rand(0,a.length-1)]}
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-function maxNumber(){return level==="easy"?999:level==="medium"?9999:99999}
-
-function question(type){
-let a,b,n,answer,q,h,model="";
-const max=maxNumber();
-if(type==="numbers"){
-let modes=["digit","value","analytical","order"];
-let mode=pick(modes);
-n=rand(level==="easy"?100:level==="medium"?1000:10000,max);
-let str=String(n).padStart(5,"0");
-let places=["الآحاد","العشرات","المئات","الآلاف","عشرات الآلاف"];
-let pos=rand(0,level==="easy"?2:level==="medium"?3:4);
-let p=4-pos, d=Number(str[p]);
-if(mode==="digit"){
-answer=d;q=`ما الرقم في منزلة ${places[pos]} في العدد ${ar(n)}؟`;
-h="ابدأ من اليمين: الآحاد، ثم العشرات، ثم المئات، فالآلاف، فعشرات الآلاف.";
-}else if(mode==="value"){
-answer=d*Math.pow(10,pos);
-q=`ما القيمة المنزلية للرقم ${ar(d)} في العدد ${ar(n)}؟`;
-h=`اضرب الرقم ${ar(d)} في قيمة منزلته.`;
-}else if(mode==="analytical"){
-let parts=[];
-for(let i=4;i>=0;i--){let v=Number(str[4-i])*Math.pow(10,4-i);if(v)parts.push(v);}
-answer=parts.join(" + ");
-q=`اختر الصيغة التحليلية الصحيحة للعدد ${ar(n)}.`;
-h="حلل العدد إلى قيم منازله، ثم اجمع القيم.";
-}else{
-let vals=places.map((x,i)=>`${x}: ${ar(Number(str[4-i]))}`).join(" ، ");
-answer=pick([d,Number(str[0]),Number(str[1]),Number(str[2])]);
-q=`تأمل العدد ${ar(n)}. ما الرقم الذي يقع في منزلة ${places[pos]}؟`;
-answer=d;h="عد المنازل ابتداءً من اليمين.";
-}
-}else if(type==="add"){
-a=rand(10,max);b=rand(10,max);
-answer=a+b;q=`أوجد ناتج الجمع: ${ar(a)} + ${ar(b)} = ؟`;
-h="اجمع الآحاد ثم العشرات ثم بقية المنازل.";
-}else if(type==="sub"){
-a=rand(20,max);b=rand(5,a);
-answer=a-b;q=`أوجد ناتج الطرح: ${ar(a)} − ${ar(b)} = ؟`;
-h="ابدأ من الآحاد، واستعن بإعادة التجميع عند الحاجة.";
-}else if(type==="mul"){
-a=rand(2,level==="easy"?5:10);b=rand(2,level==="easy"?5:10);
-answer=a*b;
-let emoji=pick(["🍎","⭐","🦋","🌸","⚽","🎈"]);
-model=Array.from({length:b},()=>Array.from({length:a},()=>emoji).join(" ")).join("<br>");
-q=`لدينا ${ar(b)} مجموعات، في كل مجموعة ${ar(a)} عناصر. كم عنصرًا لدينا؟`;
-h=`احسب ${ar(a)} مكررة ${ar(b)} مرات، أو استخدم الضرب.`;
-}else if(type==="compare"){
-a=rand(10,max);b=rand(10,max);
-answer=a>b?">":a<b?"<":"=";
-q=`اختر الرمز المناسب: ${ar(a)}  ؟  ${ar(b)}`;
-h="قارن منزلة عشرات الآلاف أولًا، ثم انتقل إلى المنازل الأصغر.";
-}else{
-let scenarios=[
-()=>{let x=rand(10,90),y=rand(5,40);return {a:x,b:y,ans:x+y,q:`اشترى متجر ${ar(x)} لعبة ثم وصلت إليه ${ar(y)} لعبة جديدة. كم لعبة أصبحت لديه؟`,h:"العدد زاد، استخدم الجمع."}},
-()=>{let x=rand(30,150),y=rand(5,25);return {a:x,b:y,ans:x-y,q:`في المكتبة ${ar(x)} كتابًا، استعار القراء ${ar(y)} كتابًا. كم كتابًا بقي؟`,h:"نبحث عن المتبقي، استخدم الطرح."}},
-()=>{let x=rand(2,10),y=rand(2,10);return {a:x,b:y,ans:x*y,q:`في كل صندوق ${ar(x)} أقلام، ولدينا ${ar(y)} صناديق. كم قلمًا لدينا؟`,h:"عدد متساوٍ في مجموعات، استخدم الضرب."}},
-()=>{let x=rand(10,50),y=rand(10,50);return {a:x,b:y,ans:x+y,q:`جمع فريق ${ar(x)} نقطة في الجولة الأولى و${ar(y)} نقطة في الثانية. ما مجموع النقاط؟`,h:"اجمع نقاط الجولتين."}},
-()=>{let x=rand(40,150),y=rand(10,35);return {a:x,b:y,ans:x-y,q:`كان مع أحمد ${ar(x)} ريالًا، أنفق ${ar(y)} ريالًا. كم بقي معه؟`,h:"المبلغ نقص، استخدم الطرح."}}
-];
-let s=pick(scenarios)();answer=s.ans;q=s.q;h=s.h;
-}
-return {q,answer,h,model};
-}
-
-function build(){
-let types=skill==="all"?["numbers","add","sub","mul","compare","word"]:[skill];
-questions=[];
-for(let i=0;i<10;i++)questions.push(question(pick(types)));
-}
-function optionsFor(q){
-let correct=String(q.answer),opts=[correct],tries=0;
-while(opts.length<4&&tries++<100){
-let wrong;
-if(typeof q.answer==="number"){
-let delta=rand(1,level==="easy"?12:100);
-wrong=String(Math.max(0,q.answer+(Math.random()<.5?-delta:delta)));
-}else{
-let parts=correct.split(" + ").map(Number);
-if(parts.length>1){
-let change=rand(1,9);
-let altered=parts.map((v,i)=>i===rand(0,parts.length-1)?v+change:v);
-wrong=altered.join(" + ");
-}else wrong=String(rand(0,999));
-}
-if(!opts.includes(wrong))opts.push(wrong);
-}
-while(opts.length<4)opts.push(String(rand(1,999)));
-return shuffle(opts);
-}
-function startGame(l){
-level=l;index=0;score=0;build();page("game");render();
-}
-function render(){
-answered=false;current=questions[index];
-document.getElementById("questionNumber").textContent=`السؤال ${ar(index+1)} من ${ar(10)}`;
-document.getElementById("score").textContent=`⭐ النقاط: ${ar(score)}`;
-document.getElementById("progressBar").style.width=(index/10*100)+"%";
-document.getElementById("questionText").textContent=current.q;
-let m=document.getElementById("model");
-m.innerHTML=current.model;m.classList.toggle("hidden",!current.model);
-document.getElementById("feedback").textContent="";
-document.getElementById("hint").style.display="none";
-document.getElementById("hintButton").disabled=false;
-document.getElementById("nextButton").disabled=true;
-let box=document.getElementById("options");box.innerHTML="";
-optionsFor(current).forEach(v=>{
-let btn=document.createElement("button");btn.textContent=ar(v);
-btn.onclick=()=>check(btn,v);box.appendChild(btn);
-});
-}
-function applause(){
-try{
-let C=window.AudioContext||window.webkitAudioContext;
-let ctx=new C();
-[523,659,784,1047].forEach((f,i)=>{
-let o=ctx.createOscillator(),g=ctx.createGain();
-o.connect(g);g.connect(ctx.destination);o.frequency.value=f;
-g.gain.setValueAtTime(.0001,ctx.currentTime+i*.12);
-g.gain.exponentialRampToValueAtTime(.15,ctx.currentTime+i*.12+.03);
-g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.12+.22);
-o.start(ctx.currentTime+i*.12);o.stop(ctx.currentTime+i*.12+.24);
-});
-setTimeout(()=>ctx.close(),1300);
-}catch(e){}
-}
-function celebrate(){
-let area=document.getElementById("stars");area.innerHTML="";
-for(let i=0;i<24;i++){
-let s=document.createElement("span");s.className="star";
-s.textContent=pick(["⭐","🌟","✨","🎉"]);
-s.style.left=rand(0,95)+"%";s.style.animationDelay=(Math.random()*.5)+"s";
-area.appendChild(s);
-}
-setTimeout(()=>area.innerHTML="",2400);
-applause();
-}
-function check(btn,value){
-if(answered)return;answered=true;
-let correct=String(current.answer);
-document.querySelectorAll("#options button").forEach(b=>{
-b.disabled=true;
-if(b.textContent===ar(correct))b.classList.add("correct");
-});
-if(String(value)===correct){
-score+=10;
-document.getElementById("feedback").textContent="🌟 أحسنت! إجابة صحيحة! ⭐";
-document.getElementById("feedback").style.color="#168a55";
-celebrate();
-}else{
-btn.classList.add("wrong");
-document.getElementById("feedback").textContent="محاولة جميلة! الإجابة الصحيحة: "+ar(correct);
-document.getElementById("feedback").style.color="#d05b69";
-}
-document.getElementById("score").textContent=`⭐ النقاط: ${ar(score)}`;
-document.getElementById("nextButton").disabled=false;
-document.getElementById("hintButton").disabled=true;
-}
-function showHint(){
-document.getElementById("hint").textContent="💡 تلميح: "+current.h;
-document.getElementById("hint").style.display="block";
-document.getElementById("hintButton").disabled=true;
-}
-function nextQuestion(){
-if(!answered)return;
-index++;
-if(index<10)render();else finish();
-}
-function finish(){
-document.getElementById("resultName").textContent="إنجاز رائع يا "+student();
-document.getElementById("finalScore").textContent=`النتيجة: ${ar(score)} من ${ar(100)}`;
-document.getElementById("resultMessage").textContent=
-score>=80?"أداء متميز! تستحقون الاحتفاء 🌟":
-score>=50?"عمل جميل! واصلوا التدريب 💪":"بداية موفقة، ومع التدريب يتحقق التميز 🌱";
-page("results");
-}
-function showCertificate(){
-document.getElementById("certificateName").textContent=student();
-document.getElementById("certificateScore").textContent=`النتيجة: ${ar(score)} من ${ar(100)}`;
-page("certificate");
-}
-</script>
-</body>
-</html>
+const digits='٠١٢٣٤٥٦٧٨٩';function ar(v){return String(v).replace(/\d/g,d=>digits[+d]);}
+const names={numbers:'الأعداد والقيمة المنزلية',add:'الجمع',sub:'الطرح',mul:'الضرب والمجموعات',compare:'المقارنة والترتيب',word:'المسائل اللفظية',patterns:'الأنماط العددية',all:'تحدي جميع المهارات'};
+let skill='all',level='easy',questions=[],index=0,score=0,answered=false,current=null,history=[];
+function page(id){['home','levels','game','results','certificate'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function student(){return document.getElementById('studentName').value.trim()||'الطالب / الطالبة';}function goHome(){page('home')}function goSkills(){page('home')}function chooseSkill(s){skill=s;document.getElementById('skillTitle').textContent=names[s];page('levels')}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}function pick(a){return a[rand(0,a.length-1)]}function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function bounds(){return level==='easy'?[10,999]:level==='medium'?[100,9999]:[1000,99999]}
+function makeQuestion(type){let a,b,n,answer,q,h,model='',kind='number',extra={};const [lo,hi]=bounds();
+if(type==='numbers'){
+ const modes=['digit','value','analytical','expanded-model','place'];const mode=pick(modes);n=rand(10000,99999);let str=String(n),places=['الآحاد','العشرات','المئات','الآلاف','عشرات الآلاف'];let pos=rand(0,4),d=Number(str[4-pos]);
+ if(mode==='digit'||mode==='place'){answer=d;kind='number';q=`في العدد ${ar(n)}، ما الرقم الموجود في منزلة ${places[pos]}؟`;h='ابدأ العد من اليمين: الآحاد، العشرات، المئات، الآلاف، ثم عشرات الآلاف.';}
+ else if(mode==='value'){answer=d*10**pos;kind='number';q=`ما القيمة المنزلية للرقم ${ar(d)} في العدد ${ar(n)}؟`;h=`منزلة ${places[pos]} تعني أن قيمة الرقم تُضرب في ${ar(10**pos)}.`;}
+ else {let parts=str.split('').map((v,i)=>Number(v)*10**(4-i)).filter(Boolean);answer=parts.join(' + ');kind='expression';q=`اختر الصيغة التحليلية الصحيحة للعدد ${ar(n)}.`;h='اكتب قيمة كل منزلة غير صفرية ثم اجمع القيم.';model='💡 الصيغة التحليلية تفكك العدد إلى مجموع قيم منازله.';}
+}else if(type==='add'){a=rand(lo,hi);b=rand(lo,hi);answer=a+b;q=`أوجد ناتج الجمع: ${ar(a)} + ${ar(b)} = ؟`;h='اجمع الآحاد ثم العشرات ثم المئات، وأعد التجميع عند الحاجة.';if(rand(0,1))model=`🧮 ${ar(a)} + ${ar(b)}`;
+}else if(type==='sub'){a=rand(Math.max(lo,100),hi);b=rand(1,a);answer=a-b;q=`أوجد ناتج الطرح: ${ar(a)} − ${ar(b)} = ؟`;h='اطرح من اليمين إلى اليسار، واستعن بإعادة التجميع إذا احتجت.';
+}else if(type==='mul'){
+ a=rand(2,level==='easy'?5:12);b=rand(2,level==='easy'?6:12);answer=a*b;let style=rand(0,2);let icons=['🍎','⭐','🦋','🌸','⚽','🎈','🟣'];let em=pick(icons);
+ if(style===0){model=Array.from({length:b},(_,i)=>`المجموعة ${ar(i+1)}: ${em.repeat(a)}`).join('<br>');q=`لدينا ${ar(b)} مجموعات، في كل مجموعة ${ar(a)} عناصر. كم عنصرًا لدينا؟`;h=`اجمع ${ar(a)} ${ar(b)} مرات، أو احسب ${ar(a)} × ${ar(b)}.`;}
+ else if(style===1){model=`${Array.from({length:b},()=>`<span>${em}</span>`).join(' ')}<br>في كل صف ${ar(a)} عناصر`;q=`يمثل الشكل ${ar(b)} صفوف، في كل صف ${ar(a)} عناصر. ما العدد الكلي؟`;h='عدد الصفوف × عدد العناصر في كل صف.';}
+ else{q=`ما ناتج ${ar(a)} × ${ar(b)}؟`;h='تذكر حقائق الضرب، أو استخدم الجمع المتكرر.';model=`${ar(a)} + `.repeat(Math.max(1,b-1))+`${ar(a)} = ؟`;}
+ }else if(type==='compare'){a=rand(lo,hi);b=rand(lo,hi);let mode=rand(0,1);if(mode===0){answer=a>b?'>':a<b?'<':'=';kind='symbol';q=`اختر الرمز المناسب: ${ar(a)}  ؟  ${ar(b)}`;h='قارن عدد المنازل أولًا، ثم قارن الأرقام من اليسار.';}else{let vals=shuffle([a,b,rand(lo,hi)]);answer=vals.slice().sort((x,y)=>x-y).join('، ');kind='ordering';q=`رتّب الأعداد التالية تصاعديًا: ${vals.map(ar).join(' ، ')}`;h='ابدأ بالعدد الأصغر، ثم الأوسط، ثم الأكبر.';}}
+ else if(type==='patterns'){let start=rand(2,30),step=rand(2,level==='easy'?5:15),seq=[0,1,2,3].map(i=>start+i*step);answer=seq[3]+step;q=`أكمل النمط: ${seq.slice(0,3).map(ar).join(' ، ')} ، ؟`;h=`لاحظ الفرق بين كل عدد والذي يليه؛ النمط يزيد بمقدار ${ar(step)}.`;model='🔍 اكتشف قاعدة النمط ثم أكمل.';}
+ else {let cases=[
+ ()=>{let x=rand(12,45),y=rand(8,35);return {ans:x+y,q:`في معرض المدرسة ${ar(x)} لوحة رياضيات، وأضاف الطلاب ${ar(y)} لوحة أخرى. كم لوحة أصبح في المعرض؟`,h:'الإضافة تعني الجمع.'}},
+ ()=>{let x=rand(45,130),y=rand(10,Math.min(40, x-1));return {ans:x-y,q:`في مكتبة الصف ${ar(x)} كتابًا، استعار الطلاب ${ar(y)} كتابًا. كم كتابًا بقي؟`,h:'نبحث عن المتبقي؛ استخدم الطرح.'}},
+ ()=>{let x=rand(2,9),y=rand(2,8);return {ans:x*y,q:`جهزت المعلمة ${ar(y)} مجموعات، في كل مجموعة ${ar(x)} بطاقات. كم بطاقة جهزت؟`,h:'مجموعات متساوية تعني الضرب.'}},
+ ()=>{let x=rand(15,40),y=rand(5,25);return {ans:x+y,q:`قرأ فريق ${ar(x)} صفحة يوم الأحد و${ar(y)} صفحة يوم الاثنين. كم صفحة قرأ؟`,h:'اجمع ما قرأه في اليومين.'}},
+ ()=>{let x=rand(4,12),y=rand(2,9);return {ans:x*y,q:`اشترت المدرسة ${ar(x)} علب، في كل علبة ${ar(y)} أقلام. كم قلمًا اشترت؟`,h:'اضرب عدد العلب في عدد الأقلام داخل كل علبة.'}},
+ ()=>{let x=rand(30,90),y=rand(10,Math.min(25,x-1));return {ans:x-y,q:`كان في الحافلة ${ar(x)} طالبًا وطالبة، نزل منهم ${ar(y)}. كم بقي؟`,h:'النزول يقلل العدد، استخدم الطرح.'}}
+ ];let s=pick(cases)();answer=s.ans;q=s.q;h=s.h;}
+ return {q,answer,h,model,kind};}
+function build(){let types=skill==='all'?['numbers','add','sub','mul','compare','word','patterns']:[skill];questions=[];let used=new Set();for(let i=0;i<10;i++){let q,attempt=0;do{q=makeQuestion(pick(types));attempt++;}while(used.has(q.q)&&attempt<15);used.add(q.q);questions.push(q);}}
+function distractors(q){let c=String(q.answer),opts=[c];if(q.kind==='symbol')return shuffle(['>','<','=']);if(q.kind==='ordering'){let nums=c.split('، ').map(Number);let wrong=[...nums].reverse().join('، ');let rotated=[nums[1],nums[2],nums[0]].join('، ');return shuffle([c,wrong,rotated,nums.slice().sort((a,b)=>b-a).join('، ')]).map(x=>x);}
+ let tries=0;while(opts.length<4&&tries++<100){let w;if(q.kind==='expression'){let p=c.split(' + ').map(Number),i=rand(0,p.length-1);p[i]=Math.max(1,p[i]+pick([-2000,-1000,-100,-10,10,100,1000,2000]));w=p.join(' + ');}else{let delta=rand(1,Math.max(9,Math.round(Math.abs(Number(c))*.18)));w=String(Math.max(0,Number(c)+pick([-delta,delta])));}if(!opts.includes(w))opts.push(w);}
+ while(opts.length<4)opts.push(String(rand(1,999)));return shuffle(opts);}
+function startGame(l){level=l;index=0;score=0;history=[];build();page('game');render();}
+function render(){answered=false;current=questions[index];document.getElementById('questionNumber').textContent=`السؤال ${ar(index+1)} من ${ar(questions.length)}`;document.getElementById('score').textContent=`⭐ النقاط: ${ar(score)}`;document.getElementById('skillLabel').textContent=names[skill];document.getElementById('progressBar').style.width=(index/questions.length*100)+'%';document.getElementById('questionText').textContent=current.q;let m=document.getElementById('model');m.innerHTML=current.model;m.classList.toggle('hidden',!current.model);document.getElementById('feedback').textContent='';document.getElementById('hint').style.display='none';document.getElementById('hintButton').disabled=false;document.getElementById('nextButton').disabled=true;document.getElementById('prevButton').disabled=index===0;let box=document.getElementById('options');box.innerHTML='';distractors(current).forEach(v=>{let btn=document.createElement('button');btn.textContent=current.kind==='symbol'?v:ar(v);btn.onclick=()=>check(btn,v);box.appendChild(btn);});}
+function applause(){try{let C=window.AudioContext||window.webkitAudioContext,ctx=new C();let duration=.12,buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*duration),ctx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/data.length,3);for(let i=0;i<9;i++){let src=ctx.createBufferSource(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();src.buffer=buffer;filter.type='highpass';filter.frequency.value=650;gain.gain.setValueAtTime(.0001,ctx.currentTime+i*.13);gain.gain.exponentialRampToValueAtTime(.24,ctx.currentTime+i*.13+.008);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.13+duration);src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start(ctx.currentTime+i*.13);src.stop(ctx.currentTime+i*.13+duration);}setTimeout(()=>ctx.close(),1800);}catch(e){}}
+function celebrate(){let area=document.getElementById('stars');area.innerHTML='';for(let i=0;i<30;i++){let s=document.createElement('span');s.className='star';s.textContent=pick(['⭐','🌟','✨','🎉']);s.style.left=rand(0,95)+'%';s.style.animationDelay=(Math.random()*.5)+'s';area.appendChild(s);}setTimeout(()=>area.innerHTML='',2400);applause();}
+function check(btn,value){if(answered)return;answered=true;let correct=String(current.answer);document.querySelectorAll('#options button').forEach(b=>{b.disabled=true;if((current.kind==='symbol'?b.textContent: b.textContent)=== (current.kind==='symbol'?correct:ar(correct)))b.classList.add('correct');});if(String(value)===correct){score+=10;document.getElementById('feedback').textContent='🌟 أحسنت! إجابة صحيحة! ⭐';document.getElementById('feedback').style.color='#168a55';celebrate();}else{btn.classList.add('wrong');document.getElementById('feedback').textContent='محاولة جميلة! الإجابة الصحيحة: '+(current.kind==='symbol'?correct:ar(correct));document.getElementById('feedback').style.color='#d05b69';}history[index]={answered:true,scoreAfter:score,chosen:String(value)};document.getElementById('score').textContent=`⭐ النقاط: ${ar(score)}`;document.getElementById('nextButton').disabled=false;document.getElementById('hintButton').disabled=true;}
+function showHint(){document.getElementById('hint').textContent='💡 تلميح: '+current.h;document.getElementById('hint').style.display='block';document.getElementById('hintButton').disabled=true;}
+function nextQuestion(){if(!answered)return;index++;if(index<questions.length)render();else finish();}
+function previousQuestion(){if(index<=0)return;if(history[index-1]){let h=history[index-1];if(h.answered&&h.chosen!==undefined){let q=questions[index-1];score=h.scoreAfter-(String(h.chosen)===String(q.answer)?10:0);}}index--;render();}
+function exitGame(){if(confirm('هل تريد الخروج من المغامرة والعودة إلى الصفحة الرئيسية؟'))goHome();}
+function finish(){document.getElementById('resultName').textContent='إنجاز رائع يا '+student();document.getElementById('finalScore').textContent=`النتيجة: ${ar(score)} من ${ar(questions.length*10)}`;document.getElementById('resultMessage').textContent=score>=80?'أداء متميز! تستحقون الاحتفاء 🌟':score>=50?'عمل جميل! واصلوا التدريب 💪':'بداية موفقة، ومع التدريب يتحقق التميز 🌱';page('results');celebrate();}
+function showCertificate(){document.getElementById('certificateName').textContent=student();document.getElementById('certificateScore').textContent=`النتيجة: ${ar(score)} من ${ar(questions.length*10)}`;page('certificate');}
+</script></body></html>
